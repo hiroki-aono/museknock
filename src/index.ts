@@ -18,6 +18,7 @@ import { twilio } from './providers/twilio.ts'
 import { wecom } from './providers/wecom.ts'
 import { x } from './providers/x.ts'
 import { customWebhook, inbox, type WorkerEnv } from './webhook.ts'
+import { lineSend } from './line-send.ts'
 
 export { Inbox } from './inbox.ts'
 
@@ -69,6 +70,8 @@ setup.post('/', bodyLimit({ maxSize: 32 * 1024 }), async (c) => {
   return c.body(null, 204)
 })
 app.route('/v1/setup/pairing', setup)
+
+app.post('/v1/line/send', bodyLimit({ maxSize: 32 * 1024 }), checkTokenRoles, adminAuth, lineSend)
 
 app.post('/v1/setup/reset', checkTokenRoles, adminAuth, async c => {
   c.header('Cache-Control', 'no-store')
