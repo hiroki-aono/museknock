@@ -9,6 +9,7 @@ const webhook = z.object({
       webhookEventId: z.string().regex(/^[!-~]{1,128}$/),
       type: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,63}$/),
       timestamp: z.number().optional(),
+      replyToken: z.string().optional(),
       source: z
         .object({
           type: z.string(),
